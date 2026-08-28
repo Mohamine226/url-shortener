@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shortened URL</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        a { font-size: 18px; color: blue; text-decoration: none; }
+        button { padding: 10px 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2> Your shortened link</h2>
+    <p>
+        <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+    </p>
+    <button onclick="copyLink()">Copy Link</button>
+
+    <script>
+        function copyLink() {
+            navigator.clipboard.writeText("{{ short_url }}");
+            alert("Link copied to clipboard!");
+        }
+    </script>
+</body>
+</html>
